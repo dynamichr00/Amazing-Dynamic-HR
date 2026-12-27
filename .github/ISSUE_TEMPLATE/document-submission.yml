@@ -1,0 +1,49 @@
+name: Document submission
+description: Submit a document for review before it is added to the public library.
+title: "[Document submission] "
+labels: ["document-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! Submissions are reviewed and are **not published automatically**.
+        Only share files you own or have permission to distribute. Never share private or sensitive information.
+  - type: input
+    id: document_title
+    attributes:
+      label: Document title
+      placeholder: Enter the title visitors should see
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: Explain what the document contains and who may find it useful.
+      placeholder: A short, clear summary
+    validations:
+      required: true
+  - type: textarea
+    id: file_or_link
+    attributes:
+      label: Document file or download link
+      description: Paste a link to the file. If GitHub offers an attachment control in this field, you may attach the file there. Do not share private links.
+      placeholder: Paste a publicly accessible file link, or add an attachment if available.
+    validations:
+      required: true
+  - type: input
+    id: contributor
+    attributes:
+      label: Contributor name (optional)
+      placeholder: Name or username to credit
+    validations:
+      required: false
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Permission and safety confirmation
+      options:
+        - label: I created this document or have permission to share it publicly.
+          required: true
+        - label: This document contains no private, confidential, or sensitive personal information.
+          required: true
