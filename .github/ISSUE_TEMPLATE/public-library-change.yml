@@ -1,7 +1,6 @@
 name: Public library change
 description: Add, update, or delete a public library entry. Changes are applied automatically.
 title: "[Library change] "
-labels: ["public-library-change"]
 body:
   - type: markdown
     attributes:
