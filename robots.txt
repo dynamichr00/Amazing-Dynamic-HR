@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dynamichr00.github.io/Amazing-Dynamic-HR/sitemap.xml
