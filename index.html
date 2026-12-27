@@ -58,18 +58,12 @@
     <div class="eyebrow">Notes & documents</div>
     <h2 id="library-title">Explore the library</h2>
     <label class="search-wrap" for="noteSearch"><span aria-hidden="true">⌕</span><input id="noteSearch" type="search" placeholder="Search notes and documents..." autocomplete="off"></label>
-    <div class="notes-list" id="notesList">
-      <a class="note-card" href="notes.html" data-search="notes consciousness memory observer effect attention cognition neural connections">
-        <span class="note-icon" aria-hidden="true">▤</span>
-        <span class="note-info"><strong>Notes on Consciousness, Memory, and the Observer Effect</strong><small>Personal notes · Consciousness & cognition</small></span>
-        <span class="note-arrow" aria-hidden="true">›</span>
-      </a>
-    </div>
+    <div class="notes-list" id="notesList" aria-live="polite"></div>
     <p class="empty" id="noResults">No matching notes found. Try another search.</p>
     <div class="actions">
-      <a class="button" href="submit.html">＋ Submit a document</a>
+      <a class="button" href="submit.html">＋ Add / manage documents</a>
     </div>
-    <p class="hint">Select any note to open it as a full page. Community submissions are reviewed before they are published.</p>
+    <p class="hint">Open a document to read it. Anyone can request additions, edits, replacements, or deletions through the public management form.</p>
   </section>
   <footer>© <span id="year">2026</span> Hitesh Chauhan · Amazing-Dynamic-HR. These are personal notes and reflections, not a scientific publication.</footer>
 </main>
@@ -85,8 +79,24 @@
     root.dataset.theme=resolved==='dark'?'light':'dark';
     localStorage.setItem('adh-theme',root.dataset.theme);
   });
-  const search=document.getElementById('noteSearch'),cards=[...document.querySelectorAll('.note-card')],empty=document.getElementById('noResults');
-  search.addEventListener('input',function(){const q=search.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!match;if(match)count++});empty.style.display=count?'none':'block'});
+  const search=document.getElementById('noteSearch'),list=document.getElementById('notesList'),empty=document.getElementById('noResults');
+  let cards=[];
+  function filterCards(){const q=search.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const match=(card.innerText+' '+(card.dataset.search||'')).toLowerCase().includes(q);card.hidden=!match;if(match)count++});empty.style.display=count?'none':'block'}
+  fetch('library.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Library unavailable');return r.json()}).then(data=>{
+    (data.documents||[]).forEach(doc=>{
+      if(!doc || typeof doc.title!=='string' || typeof doc.url!=='string')return;
+      const a=document.createElement('a');a.className='note-card';a.href=doc.url;a.dataset.search=[doc.title,doc.description,doc.id,doc.submitted_by].join(' ');
+      const icon=document.createElement('span');icon.className='note-icon';icon.setAttribute('aria-hidden','true');icon.textContent='▤';
+      const info=document.createElement('span');info.className='note-info';
+      const strong=document.createElement('strong');strong.textContent=doc.title;
+      const small=document.createElement('small');small.textContent=(doc.description||'Community document')+' · ID: '+doc.id;
+      info.append(strong,small);
+      const arrow=document.createElement('span');arrow.className='note-arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='›';
+      a.append(icon,info,arrow);list.append(a);
+    });
+    cards=[...list.querySelectorAll('.note-card')];filterCards();
+  }).catch(()=>{empty.textContent='The library could not be loaded. Please refresh the page.';empty.style.display='block'});
+  search.addEventListener('input',filterCards);
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
