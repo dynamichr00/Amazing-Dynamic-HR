@@ -2,8 +2,8 @@
 <html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Submit a document — Amazing-Dynamic-HR</title>
-<meta name="description" content="Submit a document for review by the Amazing-Dynamic-HR community library.">
+<title>Add or manage documents — Amazing-Dynamic-HR</title>
+<meta name="description" content="Add, edit, replace, or delete documents in the Amazing-Dynamic-HR public library.">
 <link rel="canonical" href="https://dynamichr00.github.io/Amazing-Dynamic-HR/submit.html">
 <style>
 :root{color-scheme:light dark;--bg:#f4f2ec;--panel:#fffefa;--ink:#172b3a;--muted:#526776;--accent:#087f78;--accentInk:#fff;--line:#d8e1dc;--glow:#d8eee8}
@@ -19,20 +19,19 @@ article{margin-top:28px;background:var(--panel);border:1px solid var(--line);bor
 <body><main>
 <div class="bar"><a href="./">← Amazing-Dynamic-HR</a><button id="theme" type="button">☼ / ☾ Theme</button></div>
 <article>
-<div class="eyebrow">Community contributions</div>
-<h1>Submit a document</h1>
-<p>Share a useful document for possible inclusion in the Amazing-Dynamic-HR public library. Submissions are reviewed before they are published.</p>
-<h2>How to submit</h2>
-<ol class="steps">
-<li>Tap the button below to open the repository's document-submission form on GitHub.</li>
-<li>Sign in to GitHub if asked. A free GitHub account is required for this submission route.</li>
-<li>Enter the document title and a short description.</li>
-<li>Attach your file to the submission text area using GitHub's attachment control, then submit the request.</li>
-<li>The site owner will review it. If approved, the document can be added to the public library.</li>
-</ol>
-<a class="cta" href="https://github.com/dynamichr00/Amazing-Dynamic-HR/issues/new?template=document-submission.yml" target="_blank" rel="noopener">＋ Open document submission form</a>
-<div class="notice"><strong>Before submitting</strong><p>Only submit documents you created or have permission to share. Do not submit private, confidential, personal, or sensitive information. Do not upload malware, illegal content, or material that infringes someone else's rights. Submissions are not published automatically.</p></div>
-<p class="muted">This GitHub-based submission route collects requests for review; it does not instantly upload files into the website or automatically publish them.</p>
+<div class="eyebrow">Open community library</div>
+<h1>Add or manage documents</h1>
+<p>No separate account, password, or access key is needed beyond submitting a GitHub issue. Anyone can request changes to any public library entry.</p>
+<h2>What you can do</h2>
+<ul class="steps">
+<li><strong>Add:</strong> publish a new document link in the library.</li>
+<li><strong>Update:</strong> change a title, description, or replace its public link.</li>
+<li><strong>Delete:</strong> remove a document from the visible library.</li>
+<li><strong>Search:</strong> each library card shows its Document ID, needed for updates and deletions.</li>
+</ul>
+<a class="cta" href="https://github.com/dynamichr00/Amazing-Dynamic-HR/issues/new?template=public-library-change.yml" target="_blank" rel="noopener">＋ Open public library form</a>
+<div class="notice"><strong>Important: open editing</strong><p>These actions are public and are not restricted to the original uploader. Anyone can edit or delete any entry, including yours. Changes are committed to GitHub and the repository's history can help the site owner restore an earlier catalog version. Deleting an entry removes it from the website catalog; it does not necessarily delete the file at its external hosting location.</p></div>
+<p class="muted">To add a document, provide a public HTTP or HTTPS link. This GitHub Pages site does not store uploaded files itself. Only share documents you have permission to distribute, and never share private or sensitive information.</p>
 </article></main>
 <script>
 (function(){const root=document.documentElement,b=document.getElementById('theme'),saved=localStorage.getItem('adh-theme');if(saved==='light'||saved==='dark')root.dataset.theme=saved;b.addEventListener('click',()=>{const c=root.dataset.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):root.dataset.theme;root.dataset.theme=c==='dark'?'light':'dark';localStorage.setItem('adh-theme',root.dataset.theme)})})();
