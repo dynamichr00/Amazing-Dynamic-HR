@@ -1,0 +1,50 @@
+name: Public library change
+description: Add, update, or delete a public library entry. Changes are applied automatically.
+title: "[Library change] "
+labels: ["public-library-change"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone can add, update, or delete any community library entry. There is no login beyond GitHub's issue submission. Changes are public and may be made by anyone. The repository keeps version history, so the site owner can restore earlier catalog versions.
+        For an addition, provide a public HTTPS link to a document you have permission to share. Do not submit private or sensitive information.
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options:
+        - Add a document
+        - Update a document
+        - Delete a document
+    validations:
+      required: true
+  - type: input
+    id: document_id
+    attributes:
+      label: Document ID
+      description: Required for update or delete. Find the ID shown with the document on the website.
+      placeholder: community-123
+    validations:
+      required: false
+  - type: input
+    id: document_title
+    attributes:
+      label: Document title
+      placeholder: Enter a title (required when adding)
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      placeholder: Short description (required when adding)
+    validations:
+      required: false
+  - type: input
+    id: public_link
+    attributes:
+      label: Public document link
+      description: Must be a publicly accessible HTTP or HTTPS link. Required when adding.
+      placeholder: https://...
+    validations:
+      required: false
