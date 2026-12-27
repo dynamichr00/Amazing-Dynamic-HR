@@ -1,0 +1,32 @@
+name: Public library updates
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: public-library-catalog
+  cancel-in-progress: false
+
+jobs:
+  update-catalog:
+    if: contains(github.event.issue.labels.*.name, 'public-library-change')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Apply requested catalog change
+        env:
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python scripts/update-library.py
