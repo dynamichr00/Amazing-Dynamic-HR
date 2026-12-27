@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   update-catalog:
-    if: contains(github.event.issue.labels.*.name, 'public-library-change')
+    if: startsWith(github.event.issue.title, '[Library change]')
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
