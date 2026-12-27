@@ -30,8 +30,18 @@
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 4px}
     a.button{display:inline-block;text-decoration:none;padding:13px 20px;border-radius:999px;font-weight:750;background:var(--accent);color:var(--accent-ink);transition:transform .18s,opacity .18s}
     a.button:hover{transform:translateY(-2px);opacity:.9}a.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-    .viewer{width:100%;height:min(82vh,1000px);min-height:600px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-    .hint{color:var(--muted);font-size:.95rem}footer{color:var(--muted);font-size:.9rem;margin-top:28px}
+    .hint{color:var(--muted);font-size:.95rem}
+    .search-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0 14px;margin:8px 0 18px}
+    .search-wrap span{font-size:1.15rem;color:var(--muted)}
+    .search-wrap input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;padding:13px 0}
+    .notes-list{display:grid;grid-template-columns:1fr;gap:10px}
+    .note-card{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:15px;padding:14px 16px;min-height:86px;transition:border-color .18s,transform .18s}
+    .note-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .note-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;background:var(--glow);font-size:1.25rem}
+    .note-info{min-width:0;flex:1}.note-info strong{display:block;font-size:1rem;line-height:1.35}.note-info small{display:block;color:var(--muted);font-size:.83rem;margin-top:4px}
+    .note-arrow{font-size:1.3rem;color:var(--accent)}
+    .empty{display:none;color:var(--muted);padding:14px 2px}
+    footer{color:var(--muted);font-size:.9rem;margin-top:28px}
     @media(max-width:600px){main{padding:20px 15px 48px}header{padding-top:25px}.viewer{min-height:68vh}}
   </style>
 </head>
@@ -43,41 +53,40 @@
     <h1>Amazing-Dynamic-HR</h1>
     <p class="sub">Notes on Consciousness, Memory, and the Observer Effect — a personal exploration of attention, memory, and the act of observing.</p>
     <p class="byline">Written and presented by <strong>Hitesh Chauhan</strong></p>
-    <div class="actions">
-      <a class="button" href="notes.html" target="_blank" rel="noopener">Read full notes</a>
-      <a class="button secondary" href="notes.html" download>Download notes</a>
-    </div>
   </header>
-  <section class="panel" aria-label="Document reader">
-    <h2>Explore the notes</h2>
-    <iframe class="viewer" id="notesViewer" src="notes.html" title="Notes on Consciousness, Memory, and the Observer Effect"></iframe>
-    <p class="hint">The reader follows your selected theme. If it does not appear on your device, use “Read full notes” above.</p>
-  </section>
   <section class="panel" id="community-library" aria-labelledby="library-title">
-    <div class="eyebrow">Community library</div>
-    <h2 id="library-title">Explore shared documents</h2>
-    <p class="sub">The library currently features the original notes. Community submissions will be reviewed before they are added here.</p>
+    <div class="eyebrow">Notes & documents</div>
+    <h2 id="library-title">Explore the library</h2>
+    <label class="search-wrap" for="noteSearch"><span aria-hidden="true">⌕</span><input id="noteSearch" type="search" placeholder="Search notes and documents..." autocomplete="off"></label>
+    <div class="notes-list" id="notesList">
+      <a class="note-card" href="notes.html" data-search="notes consciousness memory observer effect attention cognition neural connections">
+        <span class="note-icon" aria-hidden="true">▤</span>
+        <span class="note-info"><strong>Notes on Consciousness, Memory, and the Observer Effect</strong><small>Personal notes · Consciousness & cognition</small></span>
+        <span class="note-arrow" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="empty" id="noResults">No matching notes found. Try another search.</p>
     <div class="actions">
       <a class="button" href="submit.html">＋ Submit a document</a>
-      <a class="button secondary" href="https://github.com/dynamichr00/Amazing-Dynamic-HR/issues/new?template=document-submission.yml" target="_blank" rel="noopener">Open submission form</a>
     </div>
-    <p class="hint">For safety and quality, submissions are reviewed before publication. Please only share files you own or have permission to distribute. Do not upload private or sensitive information.</p>
+    <p class="hint">Select any note to open it as a full page. Community submissions are reviewed before they are published.</p>
   </section>
   <footer>© <span id="year">2026</span> Hitesh Chauhan · Amazing-Dynamic-HR. These are personal notes and reflections, not a scientific publication.</footer>
 </main>
 <script>
 (function(){
-  const root=document.documentElement,frame=document.getElementById('notesViewer'),button=document.getElementById('themeToggle');
+  const root=document.documentElement,button=document.getElementById('themeToggle');
   const saved=localStorage.getItem('adh-theme');
   if(saved==='light'||saved==='dark')root.dataset.theme=saved;
-  function sync(){try{frame.contentWindow.postMessage({type:'adh-theme',theme:root.dataset.theme},'*')}catch(e){}}
+  
   button.addEventListener('click',function(){
     const current=root.dataset.theme;
     const resolved=current==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):current;
     root.dataset.theme=resolved==='dark'?'light':'dark';
-    localStorage.setItem('adh-theme',root.dataset.theme);sync();
+    localStorage.setItem('adh-theme',root.dataset.theme);
   });
-  frame.addEventListener('load',sync);
+  const search=document.getElementById('noteSearch'),cards=[...document.querySelectorAll('.note-card')],empty=document.getElementById('noResults');
+  search.addEventListener('input',function(){const q=search.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);card.hidden=!match;if(match)count++});empty.style.display=count?'none':'block'});
   document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
