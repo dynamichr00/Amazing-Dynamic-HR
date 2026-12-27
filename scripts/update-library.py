@@ -14,9 +14,10 @@ issue = event.get("issue", {})
 body = issue.get("body") or ""
 
 def field(name):
-    pattern = rf"(?ims)^###\\s+{re.escape(name)}\\s*\\n(.*?)(?=^###\\s+|\\Z)"
+    pattern = rf"(?ims)^###\s+{re.escape(name)}\s*\n(.*?)(?=^###\s+|\Z)"
     match = re.search(pattern, body)
-    return (match.group(1).strip() if match else "").strip()
+    value = match.group(1).strip() if match else ""
+    return "" if value.lower() in ("_no response_", "n/a") else value
 
 action = field("Action").lower()
 doc_id = field("Document ID")
