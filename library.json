@@ -1,3 +1,11 @@
 {
-  "documents": []
+  "documents": [
+    {
+      "id": "original-notes",
+      "title": "Notes on Consciousness, Memory, and the Observer Effect",
+      "description": "Personal notes · Consciousness & cognition",
+      "url": "notes.html",
+      "submitted_by": "Hitesh Chauhan"
+    }
+  ]
 }
